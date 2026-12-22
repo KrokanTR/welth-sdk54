@@ -69,13 +69,13 @@ export default function SignInScreen() {
     }
   };
 
-  const onVerify = async ({ code: { code: string } }) => {
+  const onVerify = async ({ code }: { code: string }) => {
     await signIn.mfa.verifyEmailCode({ code });
     if (signIn.status === "complete") {
       await signIn.finalize({
-        navigate: ({ session, decorateURL }) => {
+        navigate: ({ session, decorateUrl }) => {
           if (session?.currentTask) return;
-          const url = decorateURL("/");
+          const url = decorateUrl("/");
           router.replace(url as any);
         },
       });
