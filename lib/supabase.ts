@@ -9,7 +9,7 @@ if (!supabaseUrl || !supabaseAnonkey) {
   );
 }
 
-export function createClerkSupabaseCient(
+export function createClerkSupabaseClient(
   getToken: () => Promise<string | null>,
 ) {
   return createClient(supabaseUrl, supabaseAnonkey, {

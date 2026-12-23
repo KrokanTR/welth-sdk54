@@ -1,12 +1,19 @@
-import { createClerkSupabaseCient } from "@/lib/supabase";
+import { createClerkSupabaseClient } from "@/lib/supabase";
 import { useAuth } from "@clerk/expo";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 export function useSupabase() {
   const { getToken } = useAuth();
+
+  const getTokenRef = useRef(getToken);
+  useEffect(() => {
+    getTokenRef.current = getToken;
+  }, [getToken]);
+
   const client = useMemo(
-    () => createClerkSupabaseCient(() => getToken()),
+    () => createClerkSupabaseClient(() => getTokenRef.current?.()),
     [], //empty deps - create the client once, getToken is captured in the closure
   );
+
   return client;
 }
